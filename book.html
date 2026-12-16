@@ -184,6 +184,9 @@
   .step,.info,.custom-box{background:linear-gradient(140deg,rgba(255,255,255,.65),rgba(253,236,240,.5) 45%,rgba(240,232,252,.5));border:1px solid rgba(255,255,255,.9);border-radius:18px;box-shadow:0 18px 40px -26px rgba(90,40,40,.5),inset 0 1px 0 #fff}
   .order-photo{border-radius:16px;border:3px solid rgba(255,255,255,.85);box-shadow:0 18px 40px -22px rgba(90,40,40,.6)}
   .mobile-menu{background:#f8dcdc}
+  .form-note{grid-column:1/-1;text-align:center;font-size:1.05rem;min-height:1.4em}
+  .form-note.ok{color:#2f6b3a}.form-note.err{color:var(--red-dark)}
+  .hp{position:absolute;left:-9999px}
 </style>
 </head>
 <body>
@@ -233,13 +236,15 @@
 <section class="contact" id="contact">
   <div class="wrap">
     <h2>Request a Custom Cake</h2>
-    <form onsubmit="sendMsg(event)">
+    <form onsubmit="sendMsg(event)" data-prefix="Custom cake request">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="field"><label for="fn">First Name *</label><input id="fn" required></div>
       <div class="field"><label for="ln">Last Name *</label><input id="ln" required></div>
       <div class="field full"><label for="em">Email *</label><input id="em" type="email" required></div>
       <div class="field full"><label for="sb">Subject *</label><input id="sb" required></div>
       <div class="field full"><label for="ms">Message *</label><textarea id="ms" required></textarea></div>
       <button class="btn" type="submit">Send Message</button>
+      <p class="form-note" role="status"></p>
     </form>
   </div>
 </section>
@@ -258,13 +263,30 @@
 </footer>
 
 <script>
-  function toggleMenu(open){document.getElementById('mobileMenu').classList.toggle('open',open)}
-  function sendMsg(e){
+  const W3F_KEY = 'PASTE_ACCESS_KEY_HERE';
+  async function sendMsg(e){
     e.preventDefault();
-    const v=id=>document.getElementById(id).value;
-    const body=`From: ${v('fn')} ${v('ln')} (${v('em')})\n\n${v('ms')}`;
-    location.href=`mailto:Ladybug@ladybugs-sweets-and-treats.com?subject=${encodeURIComponent(v('sb'))}&body=${encodeURIComponent(body)}`;
+    const form=e.target, v=id=>form.querySelector('#'+id).value.trim();
+    const btn=form.querySelector('button[type=submit]'), note=form.querySelector('.form-note');
+    if(form.querySelector('[name=botcheck]').checked) return;
+    const subj=(form.dataset.prefix||'Website message')+': '+v('sb');
+    if(W3F_KEY.startsWith('PASTE')){
+      const body=`From: ${v('fn')} ${v('ln')} (${v('em')})\n\n${v('ms')}`;
+      location.href=`mailto:Ladybug@ladybugs-sweets-and-treats.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+      return;
+    }
+    btn.disabled=true; btn.textContent='Sending...'; note.textContent='';
+    try{
+      const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify({access_key:W3F_KEY,subject:subj,from_name:"Ladybug's Website",name:v('fn')+' '+v('ln'),email:v('em'),replyto:v('em'),message:v('ms')})});
+      const d=await r.json();
+      if(d.success){form.reset();note.textContent="Thank you! Your message was sent. We'll get back to you soon.";note.className='form-note ok';}
+      else throw 0;
+    }catch(_){note.textContent='Sorry, that didn\'t go through. Please call or text (334) 357-2540.';note.className='form-note err';}
+    btn.disabled=false; btn.textContent='Send Message';
   }
+
+  function toggleMenu(open){document.getElementById('mobileMenu').classList.toggle('open',open)}
 </script>
 </body>
 </html>

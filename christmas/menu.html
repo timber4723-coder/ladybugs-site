@@ -238,6 +238,48 @@
   @keyframes glow{0%,100%{box-shadow:0 0 6px 2px var(--c),0 0 16px 5px var(--c);filter:brightness(1.1)}50%{box-shadow:0 0 2px 0 var(--c);filter:brightness(.6)}}
   #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}
   @media (prefers-reduced-motion:reduce){.bulb{animation:none;box-shadow:0 0 8px 2px var(--c)}}
+
+  /* ===== DECK THE HALLS ===== */
+  .xmas-banner{position:relative;z-index:22;text-align:center;color:#fff;font-family:'Fraunces',serif;font-weight:700;font-size:1rem;letter-spacing:.02em;padding:8px 12px;background:repeating-linear-gradient(90deg,rgba(14,70,34,.75) 0 10px,transparent 10px 20px,rgba(255,255,255,.18) 20px 22px,transparent 22px 30px),repeating-linear-gradient(0deg,rgba(14,70,34,.75) 0 5px,transparent 5px 10px),#b3242a;text-shadow:0 1px 2px rgba(0,0,0,.5);border-bottom:2px solid #e9b949}
+  .xmas-banner b{color:#ffe08a}
+  /* garland */
+  .lights{height:56px}
+  .lights svg.garland{height:26px;position:absolute;left:0;right:0;top:0;height:26px;width:100%;overflow:visible}
+  .bulb{top:13px}
+  /* santa hat on logo */
+  header .logo{position:relative}
+  .santa-hat{position:absolute;width:30px;height:28px;left:30px;top:-6px;transform:rotate(-24deg);pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+  /* holly on cards */
+  .hero-card::after,details.cat::after,.step::after,.info::after,.custom-box::after,.contact .wrap::after{content:"";position:absolute;width:54px;height:45px;left:-14px;top:-20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 50'%3E%3Cpath d='M30 26 C22 10 8 16 4 8 C10 18 2 22 8 30 C14 24 22 30 30 26Z' fill='%231f7a3a' stroke='%23124d24' stroke-width='1.2'/%3E%3Cpath d='M30 26 C38 10 52 16 56 8 C50 18 58 22 52 30 C46 24 38 30 30 26Z' fill='%23258c44' stroke='%23124d24' stroke-width='1.2'/%3E%3Cpath d='M30 26 C20 22 10 34 4 36' stroke='%23124d24' fill='none'/%3E%3Ccircle cx='26' cy='30' r='5.5' fill='%23d7262c'/%3E%3Ccircle cx='34' cy='30' r='5.5' fill='%23c51f25'/%3E%3Ccircle cx='30' cy='36' r='5.5' fill='%23e0323a'/%3E%3Ccircle cx='24.5' cy='28.5' r='1.6' fill='%23fff' opacity='.8'/%3E%3Ccircle cx='32.5' cy='28.5' r='1.6' fill='%23fff' opacity='.8'/%3E%3Ccircle cx='28.5' cy='34.5' r='1.6' fill='%23fff' opacity='.8'/%3E%3C/svg%3E") no-repeat center/contain;pointer-events:none;transform:rotate(-14deg);z-index:2}
+  /* candy cane buttons */
+  .btn{border:3px solid transparent!important;background:linear-gradient(180deg,#d8352b,#a8241c) padding-box,repeating-linear-gradient(45deg,#fff 0 7px,#d42a2a 7px 14px) border-box!important}
+  .btn-outline{background:linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,.85)) padding-box,repeating-linear-gradient(45deg,#fff 0 7px,#1f7a3a 7px 14px) border-box!important;color:#1f6b3a!important}
+  /* tartan trims */
+  footer{border-top:14px solid transparent;border-image:repeating-linear-gradient(90deg,rgba(14,70,34,.75) 0 10px,transparent 10px 20px,rgba(255,255,255,.18) 20px 22px,transparent 22px 30px),repeating-linear-gradient(0deg,rgba(14,70,34,.75) 0 5px,transparent 5px 10px),#b3242a 1}
+  .fresh,.contact{border-top:12px solid transparent!important;border-image:repeating-linear-gradient(90deg,rgba(14,70,34,.75) 0 10px,transparent 10px 20px,rgba(255,255,255,.18) 20px 22px,transparent 22px 30px),repeating-linear-gradient(0deg,rgba(14,70,34,.75) 0 5px,transparent 5px 10px),#b3242a 1}
+  h2::after{content:"";display:block;width:90px;height:4px;margin:10px auto 0;border-radius:4px;background:linear-gradient(90deg,#1f7a3a,#e9b949,#c8202b)}
+  .story h2::after,details.cat h3::after{margin-left:0}
+  details.cat h3::after{display:none}
+  /* menu ribbons */
+  details.cat{border-left:7px solid #c8202b}
+  details.cat:nth-of-type(even){border-left-color:#1f7a3a}
+  .fresh .gallery figure,.cat .gallery figure{border-color:#e9b949!important}
+  .fresh .gallery figure:nth-child(3n+1),.cat .gallery figure:nth-child(3n+1){border-color:#c8202b!important}
+  .fresh .gallery figure:nth-child(3n+2),.cat .gallery figure:nth-child(3n+2){border-color:#1f7a3a!important}
+  /* ornaments in hero */
+  .ornaments{position:absolute;left:0;right:0;top:0;height:0;z-index:3;pointer-events:none}
+  .orn{position:absolute;top:0;transform-origin:50% 0;animation:sway 3.6s ease-in-out infinite}
+  .orn .str{width:1.5px;margin:0 auto;background:linear-gradient(#caa24a,#8c6b20)}
+  .orn .cap{width:12px;height:8px;margin:0 auto;border-radius:2px;background:linear-gradient(#f4d77a,#a37e22)}
+  .orn .ball{border-radius:50%;box-shadow:inset -6px -8px 14px rgba(0,0,0,.35),inset 6px 6px 12px rgba(255,255,255,.45),0 6px 14px rgba(0,0,0,.35)}
+  @keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+  /* snow drifts */
+  footer{position:relative;padding-bottom:70px}
+  .drift{position:absolute;left:0;right:0;bottom:0;height:60px;pointer-events:none;background:
+    radial-gradient(60px 34px at 10% 100%,#fff 98%,transparent),radial-gradient(90px 44px at 32% 100%,#fff 98%,transparent),
+    radial-gradient(70px 36px at 55% 100%,#fff 98%,transparent),radial-gradient(100px 48px at 80% 100%,#fff 98%,transparent),
+    radial-gradient(60px 30px at 98% 100%,#fff 98%,transparent);filter:drop-shadow(0 -2px 3px rgba(90,120,150,.25))}
+  @media (prefers-reduced-motion:reduce){.orn{animation:none}}
 </style>
 </head>
 <body>
@@ -322,12 +364,12 @@
         const cls=['b-red','b-green','b-gold'];
         for(let i=0;i<n;i++){const b=document.createElement('span');b.className='bulb '+cls[i%3];b.style.left=(i*step+step/2-5.5)+'px';b.style.animationDelay=(-(i*0.37)%2.4)+'s';b.style.transform=`rotate(${(i%2?8:-8)}deg)`;L.appendChild(b);}
       }
-      build();addEventListener('resize',build);}
+      build();addEventListener('resize',()=>{build();window.__g&&window.__g();});}
     if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const c=document.createElement('canvas');c.id='snow';document.body.appendChild(c);const x=c.getContext('2d');let W,H,f=[];
     function size(){W=c.width=innerWidth;H=c.height=innerHeight;}
     size();addEventListener('resize',size);
-    const N=Math.min(90,Math.round(innerWidth/5));
+    const N=Math.min(150,Math.round(innerWidth/3));
     for(let i=0;i<N;i++)f.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,s:.4+Math.random()*1.1,d:Math.random()*6.28});
     function tick(){x.clearRect(0,0,W,H);x.fillStyle='#fff';x.shadowColor='rgba(70,100,140,.55)';x.shadowBlur=3;
       for(const p of f){p.y+=p.s;p.d+=.01;p.x+=Math.sin(p.d)*.5;if(p.y>H+5){p.y=-5;p.x=Math.random()*W;}
@@ -335,6 +377,39 @@
       if(!document.hidden)requestAnimationFrame(tick);}
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestAnimationFrame(tick);});
     requestAnimationFrame(tick);
+  })();
+
+  (function(){
+    // countdown banner
+    const b=document.createElement('div');b.className='xmas-banner';
+    const now=new Date(),y=now.getFullYear(),xmas=new Date(y,11,25),today=new Date(y,now.getMonth(),now.getDate());
+    const days=Math.round((xmas-today)/864e5);
+    b.innerHTML= days>1?`<b>${days} days</b> until Christmas! Order your holiday treats today`: days===1?`<b>Christmas Eve!</b> Merry Christmas from Ladybug's`: days===0?`<b>Merry Christmas!</b> From our kitchen to yours`:`<b>Happy Holidays</b> from Ladybug's Sweets and Treats`;
+    document.body.insertBefore(b,document.body.firstChild);
+    // santa hat on logo
+    const lg=document.querySelector('header .logo');
+    if(lg){lg.insertAdjacentHTML('beforeend',`<svg class="santa-hat" viewBox="0 0 40 36"><path d="M6 28 C8 14 18 4 30 6 C34 7 36 12 33 16 C30 12 26 13 24 18 L22 28Z" fill="#d42a2a"/><path d="M24 18 C26 13 30 12 33 16" fill="#a51d1d"/><rect x="3" y="25" width="24" height="7" rx="3.5" fill="#fff"/><circle cx="34" cy="17" r="4" fill="#fff"/></svg>`);}
+    // garland behind the lights
+    const L=document.querySelector('.lights');
+    function garland(){if(!L)return;const old=L.querySelector('.garland');if(old)old.remove();
+      const w=L.clientWidth,step=68;let swag='',ndl='',ber='';
+      for(let x=0;x<w+step;x+=step){swag+=`<path d="M${x} 4 Q${x+step/2} 26 ${x+step} 4" stroke="#1d5a2e" stroke-width="10" fill="none" stroke-linecap="round"/>`;
+        for(let t=0;t<=1;t+=.06){const px=x+t*step,py=4+ (1-(2*t-1)**2)*11;const a=Math.random()*6.28,l=5+Math.random()*4;
+          ndl+=`<line x1="${px}" y1="${py}" x2="${(px+Math.cos(a)*l).toFixed(1)}" y2="${(py+Math.sin(a)*l).toFixed(1)}" stroke="${Math.random()>.5?'#2e7d3e':'#15451f'}" stroke-width="1.6" stroke-linecap="round"/>`;}
+        ber+=`<circle cx="${x+step/2-3}" cy="16" r="2.6" fill="#d7262c"/><circle cx="${x+step/2+3}" cy="17" r="2.6" fill="#c51f25"/>`;
+        ber+=`<path d="M${x} 2 l-5 -3 v6z M${x} 2 l5 -3 v6z" fill="#c8202b"/><circle cx="${x}" cy="2" r="2.2" fill="#a3181d"/>`;}
+      L.insertAdjacentHTML('afterbegin',`<svg class="garland" viewBox="0 0 ${w} 26" preserveAspectRatio="none">${swag}${ndl}${ber}</svg>`);
+      const wire=L.querySelectorAll('svg')[1];if(wire)wire.style.display='none';}
+    window.__g=garland;garland();
+    // ornaments over hero
+    const hero=document.querySelector('.hero');
+    if(hero){const o=document.createElement('div');o.className='ornaments';hero.appendChild(o);
+      const cols=['radial-gradient(circle at 35% 30%,#ff8a80,#d42a2a 55%,#7a1010)','radial-gradient(circle at 35% 30%,#a5f2b5,#1f8a40 55%,#0d4420)','radial-gradient(circle at 35% 30%,#fff1b8,#e0ac2a 55%,#7d5a0a)','radial-gradient(circle at 35% 30%,#dbe9ff,#7fa6d8 55%,#2d4a7a)'];
+      const spots=[[6,60,26],[20,110,20],[78,80,24],[92,130,30],[64,40,18]];
+      spots.forEach((s,i)=>{const d=document.createElement('div');d.className='orn';d.style.left=s[0]+'%';d.style.animationDelay=(-i*.8)+'s';
+        d.innerHTML=`<div class="str" style="height:${s[1]}px"></div><div class="cap"></div><div class="ball" style="width:${s[2]}px;height:${s[2]}px;background:${cols[i%4]}"></div>`;o.appendChild(d);});}
+    // snow drift in footer
+    const f=document.querySelector('footer');if(f){const d=document.createElement('div');d.className='drift';f.appendChild(d);}
   })();
 </script>
 </body>
